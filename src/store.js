@@ -112,3 +112,64 @@ export function rankedDishes(minRatings = 3) {
     .map((d) => ({ ...d, avg: dishAverage(d.id), count: ratingCount(d.id) }))
     .filter((d) => d.count >= minRatings)
 }
+/* ---------- Polls ---------- */
+
+export function hasVoted(poll) {
+  return poll.votedBy.includes(store.currentUser.id)
+}
+
+export function userChoice(poll) {
+  return poll.choices?.[store.currentUser.id]
+}
+
+// Returns true if the vote counted, false if it was blocked.
+export function votePoll(pollId, optionId) {
+  const poll = store.polls.find((p) => p.id === pollId)
+  if (!poll || !poll.active || hasVoted(poll)) return false // one vote per student
+  const option = poll.options.find((o) => o.id === optionId)
+  if (!option) return false
+
+  option.votes++
+  poll.votedBy.push(store.currentUser.id)
+  if (!poll.choices) poll.choices = {}
+  poll.choices[store.currentUser.id] = optionId
+  return true
+}
+
+export function leadingOption(poll) {
+  const top = [...poll.options].sort((a, b) => b.votes - a.votes)[0]
+  return top && top.votes > 0 ? top : null
+}
+
+/* ---------- Feedback ---------- */
+
+export const FEEDBACK_CATEGORIES = [
+  'Food Quality',
+  'Variety',
+  'Hygiene',
+  'Service',
+  'Timings',
+  'Other',
+]
+
+export function addFeedback({ category, message, anonymous }) {
+  store.feedback.unshift({
+    id: 'fb-' + Date.now(),
+    category,
+    message,
+    author: anonymous ? 'Anonymous' : store.currentUser.name,
+    status: 'Pending',
+    date: new Date().toISOString(),
+  })
+}
+
+// One-time sample feedback so the board isn't empty on first load.
+if (!store.feedbackSeeded) {
+  const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString()
+  store.feedback.push(
+    { id: 'fb-seed-1', category: 'Hygiene', message: 'Please clean the water coolers near the dining hall entrance more often.', author: 'Anonymous', status: 'Reviewed', date: daysAgo(3) },
+    { id: 'fb-seed-2', category: 'Variety', message: 'Can we have more South Indian options at dinner? Idli and dosa only at breakfast gets repetitive.', author: 'Anonymous', status: 'Pending', date: daysAgo(2) },
+    { id: 'fb-seed-3', category: 'Food Quality', message: 'The dal was too watery on Wednesday. Thicker dal would be great.', author: 'Anonymous', status: 'Resolved', date: daysAgo(5) },
+  )
+  store.feedbackSeeded = true
+}
