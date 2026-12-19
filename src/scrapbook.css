@@ -1,0 +1,279 @@
+/* ============================================================
+   HallBite — Pink Scrapbook theme
+   Drop-in override: save as src/scrapbook.css and import it
+   AFTER ./style.css in src/main.js:
+       import './style.css'
+       import './scrapbook.css'   <-- add this line
+   To undo the whole theme, delete that one import line.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #fff6ec;
+  --surface: #fffdf8;
+  --surface-2: #efe8fb;
+  --text: #3d1530;
+  --muted: #7a5a6e;
+  --border: #3d1530;
+  --primary: #d6336c;
+  --primary-soft: #fde3ee;
+  --gold: #f2b705;
+  --shadow: 6px 6px 0 rgba(61, 21, 48, 0.9);
+  --radius: 22px;
+
+  --plum: #3d1530;
+  --pink: #d6336c;
+  --pink-soft: #fde3ee;
+  --lavender: #efe8fb;
+  --butter: #ffe08a;
+  --mint: #cdeeda;
+  --peach: #ffd9c2;
+}
+
+[data-theme='dark'] {
+  --bg: #24101e;
+  --surface: #33182a;
+  --surface-2: #45223a;
+  --text: #fff0f6;
+  --muted: #d8aec4;
+  --border: #f7a8c4;
+  --primary: #ff6fa5;
+  --primary-soft: #4a1f38;
+  --shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  --plum: #f7a8c4;
+}
+
+/* ---------- Base: dotted scrapbook paper ---------- */
+body {
+  font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(214, 51, 108, 0.14) 1.6px, transparent 1.7px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, h4, .card-title, .page-title {
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+::selection { background: var(--butter); color: #3d1530; }
+
+/* ---------- Cards: stickers on a notice board ---------- */
+.card {
+  border: 2.5px solid var(--plum);
+  box-shadow: var(--shadow);
+}
+.grid .card:nth-child(odd)  { transform: rotate(-0.4deg); }
+.grid .card:nth-child(even) { transform: rotate(0.4deg); }
+.grid .card { transition: transform 0.18s ease; }
+.grid .card:hover { transform: rotate(0deg) translateY(-3px); }
+
+.card-title { font-size: 1.15rem; }
+.link { color: var(--pink); text-decoration: underline wavy rgba(214, 51, 108, 0.45) 1.5px; text-underline-offset: 3px; }
+
+/* ---------- Top bar & navigation ---------- */
+.topbar {
+  background: var(--bg) !important;
+  border-bottom: 2.5px solid var(--plum) !important;
+}
+.brand {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--pink) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand .logo {
+  display: inline-grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  background: var(--butter);
+  border: 2.5px solid #3d1530;
+  border-radius: 12px;
+  transform: rotate(-6deg);
+  box-shadow: 3px 3px 0 rgba(61, 21, 48, 0.9);
+  font-size: 1.05rem;
+}
+.brand::after {
+  content: "Girls' Mess";
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3d1530;
+  background: var(--lavender);
+  border: 2px solid #3d1530;
+  border-radius: 999px;
+  padding: 0 10px;
+  transform: rotate(2deg);
+}
+.desktop-nav a { border: 2px solid transparent; }
+.desktop-nav a:hover { background: var(--pink-soft) !important; }
+.desktop-nav a.active {
+  background: var(--butter) !important;
+  color: #3d1530 !important;
+  border-color: #3d1530;
+  box-shadow: 3px 3px 0 rgba(61, 21, 48, 0.9);
+}
+.theme-btn {
+  border: 2.5px solid var(--plum) !important;
+  background: var(--surface) !important;
+  box-shadow: 3px 3px 0 rgba(61, 21, 48, 0.9);
+}
+
+.bottom-nav {
+  background: var(--surface) !important;
+  border-top: 2.5px solid var(--plum) !important;
+}
+.bottom-nav a { border-radius: 14px; margin: 0 2px; }
+.bottom-nav a.active {
+  background: var(--butter) !important;
+  color: #3d1530 !important;
+  border: 2px solid #3d1530;
+}
+
+/* ---------- Hero banner ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 224, 138, 0.85) 0 52px, transparent 54px),
+    radial-gradient(circle at 96% 88%, rgba(205, 238, 218, 0.8) 0 38px, transparent 40px),
+    linear-gradient(135deg, #e84393, #d6336c 55%, #b51e5c) !important;
+  border: 2.5px solid #3d1530;
+  border-radius: 26px !important;
+  box-shadow: 8px 8px 0 rgba(61, 21, 48, 0.9) !important;
+  transform: rotate(-0.4deg);
+}
+.hero h1 { font-size: 2.05rem; }
+.eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem !important;
+  opacity: 1 !important;
+}
+.hero-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  opacity: 1 !important;
+}
+.meal-status {
+  background: #fffdf8 !important;
+  color: #3d1530;
+  border: 2px solid #3d1530;
+  box-shadow: 3px 3px 0 rgba(61, 21, 48, 0.9);
+}
+
+/* ---------- Buttons, chips, tabs ---------- */
+.btn {
+  border: 2.5px solid #3d1530;
+  box-shadow: 4px 4px 0 rgba(61, 21, 48, 0.9);
+  font-family: 'Fredoka', sans-serif;
+}
+.btn:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 rgba(61, 21, 48, 0.9); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(61, 21, 48, 0.9); }
+.btn-primary { background: var(--pink) !important; color: #fff !important; }
+.btn-light { background: var(--butter) !important; color: #3d1530 !important; }
+
+.chip, .day-tabs button, .filters button, .cat {
+  border: 2px solid var(--plum) !important;
+  border-radius: 999px !important;
+  background: var(--surface);
+  font-weight: 700;
+}
+.chip.active, .chip.on, .day-tabs button.active, .filters button.active, .cat.selected {
+  background: var(--pink) !important;
+  color: #fff !important;
+  box-shadow: 3px 3px 0 rgba(61, 21, 48, 0.9);
+}
+
+/* ---------- Dish cards, tags, favourites ---------- */
+.dish {
+  border: 2.5px solid var(--plum) !important;
+  border-radius: 20px !important;
+  box-shadow: 5px 5px 0 rgba(61, 21, 48, 0.85);
+  background: var(--surface);
+}
+.dish-grid .dish:nth-child(3n + 1) { transform: rotate(-0.5deg); }
+.dish-grid .dish:nth-child(3n + 2) { transform: rotate(0.5deg); }
+.dish { transition: transform 0.18s ease; }
+.dish:hover { transform: rotate(0deg) translateY(-3px); }
+
+.tag {
+  border: 1.8px solid #3d1530;
+  font-weight: 700;
+}
+.tag-veg     { background: var(--mint) !important;     color: #14532d !important; }
+.tag-nonveg  { background: var(--peach) !important;    color: #7c2d12 !important; }
+.tag-dessert { background: var(--lavender) !important; color: #4c1d95 !important; }
+
+.fav { transition: transform 0.15s ease; }
+.fav:hover { transform: scale(1.25) rotate(-8deg); }
+
+.special-emoji {
+  background: var(--butter) !important;
+  border: 2.5px solid #3d1530;
+  box-shadow: 4px 4px 0 rgba(61, 21, 48, 0.9);
+  transform: rotate(-4deg);
+}
+
+/* ---------- Rankings, polls, progress ---------- */
+.rank {
+  border: 2px solid #3d1530;
+  color: #3d1530 !important;
+  background: var(--lavender) !important;
+  font-family: 'Fredoka', sans-serif;
+}
+.top-row:nth-child(2) .rank { background: var(--butter) !important; }
+.top-row:nth-child(3) .rank { background: var(--pink-soft) !important; }
+.top-row:nth-child(4) .rank { background: var(--mint) !important; }
+.stars, .star { color: var(--gold); }
+
+.progress {
+  height: 13px;
+  border: 2px solid var(--plum);
+  background: var(--surface);
+}
+.progress > span {
+  background: repeating-linear-gradient(
+    -45deg, var(--pink) 0 10px, #ef6aa0 10px 20px
+  ) !important;
+}
+
+.option {
+  border: 2.5px solid var(--plum) !important;
+  border-radius: 18px !important;
+  background: var(--surface);
+}
+.option:hover { background: var(--pink-soft); }
+
+/* ---------- Forms (feedback, search, admin later) ---------- */
+input, select, textarea, .search {
+  border: 2.5px solid var(--plum) !important;
+  border-radius: 14px !important;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 600;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 rgba(214, 51, 108, 0.55);
+  border-color: var(--pink) !important;
+}
+
+.fb, .hl {
+  border: 2.5px solid var(--plum) !important;
+  border-radius: 20px !important;
+  box-shadow: 5px 5px 0 rgba(61, 21, 48, 0.85);
+  background: var(--surface);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .hero h1 { font-size: 1.6rem; }
+  .brand::after { display: none; } /* keep the top bar uncluttered on phones */
+  .grid .card, .dish-grid .dish { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid .card, .dish, .hero { transform: none; transition: none; }
+}

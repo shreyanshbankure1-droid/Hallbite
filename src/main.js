@@ -1,6 +1,7 @@
 // src/main.js
 import { createApp } from 'vue'
 import './style.css'
+import './scrapbook.css'
 import App from './App.vue'
 import router from './router'
 
