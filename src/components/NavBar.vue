@@ -2,12 +2,14 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { store } from '../store'
+import { authState } from '../auth.js'
 
 const links = [
   { to: '/', label: 'Home', icon: '🏠' },
   { to: '/menu', label: 'Mess Menu', icon: '🍽️' },
   { to: '/food-o-meter', label: 'Food-O-Meter', icon: '⭐' },
   { to: '/community', label: 'Community', icon: '💬' },
+  { to: '/login', label: 'Login', icon: '🔐' },
 ]
 
 function toggleTheme() {
@@ -20,7 +22,7 @@ function toggleTheme() {
     <div class="topbar-inner">
       <RouterLink to="/" class="brand"><span class="logo">🍴</span> HallBite</RouterLink>
 
-      <nav class="desktop-nav">
+      <nav v-if="authState.user" class="desktop-nav">
         <RouterLink v-for="l in links" :key="l.to" :to="l.to" exact-active-class="active">
           {{ l.label }}
         </RouterLink>
@@ -32,7 +34,7 @@ function toggleTheme() {
     </div>
   </header>
 
-  <nav class="bottom-nav">
+  <nav v-if="authState.user" class="bottom-nav">
     <RouterLink v-for="l in links" :key="l.to" :to="l.to" exact-active-class="active">
       <span class="ic">{{ l.icon }}</span>
       <span>{{ l.label }}</span>
