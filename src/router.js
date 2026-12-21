@@ -11,18 +11,18 @@ import ComingSoonView from './views/ComingSoon.vue'
 import { authState } from './auth.js'
 
 const routes = [
-  { path: '/', name: 'home', component: HomeView, meta: { title: 'Home · HallBite — Girls Hostel Mess' } },
-  { path: '/menu', name: 'menu', component: MenuView, meta: { title: 'Mess Menu · HallBite — Girls Hostel Mess' } },
-  { path: '/food-o-meter', name: 'food-o-meter', component: FoodOMeterView, meta: { title: 'Food-O-Meter · HallBite — Girls Hostel Mess' } },
-  { path: '/community', name: 'community', component: CommunityView, meta: { title: 'Community · HallBite — Girls Hostel Mess' } },
-  { path: '/login', name: 'login', component: LoginView, meta: { title: 'Login · HallBite — Girls Hostel Mess' } },
+  { path: '/', name: 'home', component: HomeView, meta: { title: 'Home · HallBite — SNVH Mess' } },
+  { path: '/menu', name: 'menu', component: MenuView, meta: { title: 'Mess Menu · HallBite — SNVH Mess' } },
+  { path: '/food-o-meter', name: 'food-o-meter', component: FoodOMeterView, meta: { title: 'Food-O-Meter · HallBite — SNVH Mess' } },
+  { path: '/community', name: 'community', component: CommunityView, meta: { title: 'Community · HallBite — SNVH Mess' } },
+  { path: '/login', name: 'login', component: LoginView, meta: { title: 'Login · HallBite — SNVH Mess' } },
   {
     path: '/admin',
     name: 'admin',
     component: AdminView,
-    meta: { title: 'Admin · HallBite — Girls Hostel Mess', requiresAdmin: true },
+    meta: { title: 'Admin · HallBite — SNVH Mess', requiresAdmin: true },
   },
-  { path: '/:pathMatch(.*)*', name: 'coming-soon', component: ComingSoonView, meta: { title: 'Coming Soon · HallBite — Girls Hostel Mess' } },
+  { path: '/:pathMatch(.*)*', name: 'coming-soon', component: ComingSoonView, meta: { title: 'Coming Soon · HallBite — SNVH Mess' } },
 ]
 
 const router = createRouter({

@@ -97,7 +97,7 @@ h1, h2, h3, h4, .card-title, .page-title {
   font-size: 1.05rem;
 }
 .brand::after {
-  content: "Girls' Mess";
+  content: "SNVH Mess";
   font-family: 'Caveat', cursive;
   font-size: 1.05rem;
   font-weight: 700;
